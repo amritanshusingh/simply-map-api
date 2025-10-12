@@ -18,8 +18,12 @@ async def shapefile_to_kml(file: UploadFile = File(...), mode: Optional[str] = Q
     return vector_ops.convert_shapefile_to_kml(await file.read(), mode)
 
 @router.post("/point-kml-to-line-kml")
-async def point_kml_to_line_kml(file: UploadFile = File(...), mode: Optional[str] = Query(None)):
-    return vector_ops.point_kml_to_line_kml(await file.read(), mode)
+async def point_kml_to_line_kml(
+    file: UploadFile = File(...),
+    mode: Optional[str] = Query(None),
+    fileDownload: Optional[str] = Query(None)
+):    
+    return vector_ops.point_kml_to_line_kml(await file.read(), mode, fileDownload)
 
 @router.post("/line-kml-to-polygon-kml")
 async def line_kml_to_polygon_kml(file: UploadFile = File(...), mode: Optional[str] = Query(None)):
