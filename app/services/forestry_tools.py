@@ -94,8 +94,12 @@ class ForestryTools:
         Returns: path to the downloaded ZIP file, or None if not found.
         """
         # 1. Read KML and get bounding box
-        username = "avichal.tripathi18@gmail.com"
-        password = "Anshu@180218"
+        username = os.getenv("COPERNICUS_USERNAME")
+        password = os.getenv("COPERNICUS_PASSWORD")
+        
+        if not username or not password:
+            raise ValueError("Copernicus credentials not found. Please set COPERNICUS_USERNAME and COPERNICUS_PASSWORD in your .env file.")
+        
         gdf = gpd.read_file(kml_path, driver='KML')
         bounds = gdf.total_bounds  # [minx, miny, maxx, maxy]
         min_lon, min_lat, max_lon, max_lat = bounds
@@ -241,7 +245,10 @@ class ForestryTools:
         Download and extract DEM for the given boundary layer.
         Returns paths to the clipped DEM (GeoTIFF), PNG, bounds, and CRS.
         """
-        API_KEY = "83d2cd0ea5136041ee6557bd118d88c7"  # Replace with your OpenTopography API key
+        API_KEY = os.getenv("OPENTOPOGRAPHY_API_KEY")
+        
+        if not API_KEY:
+            raise ValueError("OpenTopography API key not found. Please set OPENTOPOGRAPHY_API_KEY in your .env file.")
 
         # Prepare output paths
         base_name = f"{dem_type}_clipped"

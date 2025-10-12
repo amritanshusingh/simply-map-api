@@ -15,7 +15,10 @@ class Utils:
         """
         Extract DEM for the given boundary GeoDataFrame and save it as a GeoTIFF.
         """
-        API_KEY = "31c198842135320354f18d7c04f6c84a"  # Replace with your OpenTopography API key
+        API_KEY = os.getenv("OPENTOPOGRAPHY_API_KEY")
+        
+        if not API_KEY:
+            raise ValueError("OpenTopography API key not found. Please set OPENTOPOGRAPHY_API_KEY in your .env file.")
 
         try:
             print(f"Starting DEM extraction for {output_path}...")
